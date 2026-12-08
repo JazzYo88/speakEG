@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英文朗讀練習</title>
+<meta name="description" content="英文朗讀練習：Froggy Gets Dressed、Goldilocks and the Three Bears、Jack and the Beanstalk。點句子聽示範、點單字聽發音、跟讀模式、我來唸比對單字、錄音和示範對照聽。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>
+/* VOICE: warm, encouraging picture-book coach for a 4th grader; calm, big, readable.
+   IDEA: a talking storybook page — each sentence is a line you can tap to hear.
+   PICTURE: a flat cut-paper scene for each story heading the page (snow frog, three bowls, beanstalk).
+   COLOUR and TYPE: each story owns one colour field (frog green, porridge honey, beanstalk teal) on paper white; Andika, the early-reader typeface.
+   LAYOUT: story switch, scene band with controls, act tabs, then the text as large tappable lines; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#14181a);--card:light-dark(#ffffff,#1d2326);--ink:light-dark(#1f2522,#eef1ec);--mute:light-dark(#5c6661,#a9b3ad);--line:light-dark(#e3e1d8,#2e373b);--c:#2f8f4e;--c2:light-dark(#e3f3e6,#1d3a27);--hi:light-dark(#fff1b8,#4a4113)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-s=goldilocks]{--c:#c17c12;--c2:light-dark(#fbefd8,#3e2e12)}
+body[data-s=jack]{--c:#13757a;--c2:light-dark(#dcf0ef,#123638)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Andika,"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,.s:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
+header{padding:18px 0 10px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 0 4px}
+.sub{color:var(--mute);margin:0;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{min-height:44px;padding:8px 16px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:700}
+.tab[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+.hero{background:var(--c);color:#fff;border-radius:22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
+.hero .txt{padding:clamp(18px,3vw,30px)}
+.hero h2{font-size:clamp(28px,4.6vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.hero p{margin:0 0 16px;opacity:.92}
+.hero svg{width:100%;height:100%;min-height:200px;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.b{min-height:44px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:15px}
+.b:hover{background:rgba(255,255,255,.28)}
+.b.on{background:#fff;color:var(--c)}
+.b.stop{background:#1f2522}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.act{min-height:44px;padding:6px 14px;border-radius:12px;background:var(--c2);font-weight:700;font-size:15px}
+.act[aria-selected=true]{background:var(--c);color:#fff}
+.prog{flex:1 1 160px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--c)}
+.now{font-size:14px;color:var(--mute);white-space:nowrap}
+main{padding:10px 0 40px}
+.acth{scroll-margin-top:80px;font-size:19px;color:var(--c);margin:22px 0 6px}
+.para{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 8px;margin:10px 0}
+.s{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px;padding:8px 6px;border-radius:12px;cursor:pointer}
+.s:hover{background:var(--c2)}
+.s.cur{background:var(--hi)}
+.s .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c2);color:var(--c);font-weight:700;font-size:14px;margin-top:2px}
+.s.cur .n{background:var(--c);color:#fff}
+.en{font-size:clamp(19px,2.4vw,22px);line-height:1.55}
+.w{border-bottom:2px dashed transparent;border-radius:3px;padding:0 1px}
+.w:hover{border-bottom-color:var(--c);background:var(--c2)}
+.w.ok{color:#1d7a3a;background:light-dark(#dff5e5,#173a22)}.w.miss{color:#b3261e;background:light-dark(#fde4e1,#4a1d1a)}
+.zh{color:var(--mute);font-size:16px;margin-top:2px}
+body.nozh .zh{display:none}
+.tools{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.t{min-height:36px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;font-weight:700}
+.t.rec{border-color:#b3261e;color:#b3261e}
+.score{font-size:14px;font-weight:700;align-self:center}
+.tip{background:var(--c2);border-radius:14px;padding:10px 14px;margin:6px 0 10px;font-size:15px}.tip b{color:var(--c)}.tip ul{margin:4px 0 0;padding-left:20px}.tip li{margin:3px 0}
+body.notip .tip{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0}
+.panel h3{margin:0 0 6px;font-size:18px}
+.panel p,.panel li{color:var(--mute);font-size:15px;margin:4px 0}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.filebtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--c);color:#fff;font-weight:700;cursor:pointer}.cal .filebtn{background:var(--c);color:#fff}.cal .filebtn.rec{background:#b3261e}.filebtn[hidden]{display:none}
+.cal a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--c2);font-weight:700;color:inherit;text-decoration:none}.filebtn:focus-within{outline:3px solid var(--c);outline-offset:2px}
+.recrow{display:grid;gap:6px;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:12px}.recrow audio{width:100%}.recrow .nm{font-size:14px;color:var(--mute)}
+.cal{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cal button{min-height:44px;padding:8px 14px;border-radius:12px;background:var(--c2);font-weight:700}
+.cal .big{background:var(--c);color:#fff;flex:1 1 200px}
+.calnow{font-size:16px;margin-top:8px}
+footer{color:var(--mute);font-size:13px;padding:10px 0 30px}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero svg{min-height:150px;max-height:190px;order:-1}.s{grid-template-columns:32px minmax(0,1fr)}.s .n{width:28px;height:28px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.s{transition:background .2s}}
+</style>
+</head>
+<body data-s="froggy">
+<div class="wrap">
+<header>
+<h1>英文朗讀練習</h1>
+<p class="sub">點句子聽示範，點單字聽發音，聽完換你大聲唸！</p>
+<p class="sub" id="micnote"></p>
+<div class="tabs" role="tablist" id="tabs"></div>
+</header>
+<section class="hero">
+<div class="txt">
+<h2 id="st"></h2>
+<p id="sz"></p>
+<div class="ctl">
+<button class="b" id="spd" title="切換速度">慢速 0.75x</button>
+<button class="b" id="pact">播放本幕</button>
+<button class="b" id="pall">全篇連播</button>
+<button class="b" id="shadow" title="每句播完停一下，讓小朋友跟著唸">跟讀模式：關</button>
+<button class="b" id="hz">隱藏中文</button>
+<button class="b" id="htip">隱藏技巧</button>
+<button class="b stop" id="stop">停止</button>
+</div>
+</div>
+<svg id="pic" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+</section>
+<div class="bar"><span id="acts" style="display:flex;gap:6px;flex-wrap:wrap"></span><div class="prog"><i id="pg"></i></div><span class="now" id="now">0:00 / 0:00</span></div>
+<main id="txt"></main>
+<section class="panel">
+<h3>怎麼練習</h3>
+<ul>
+<li>先按「播放本幕」完整聽一次，看著英文跟著指。</li>
+<li>打開「跟讀模式」，每句播完會停一下，換你照著唸一次。</li>
+<li>每句旁邊的「再聽一次」可以重複聽，「我來唸」會用麥克風聽你唸，綠色是唸對的字，紅色是要再練的字。</li>
+<li>不會唸的單字直接點它，會念給你聽。</li>
+<li>每一幕上方的「朗讀小技巧」告訴你哪裡要大聲、哪裡要放慢、角色要用什麼聲音。</li>
+<li>練熟了就用下面的「聽我的錄音」錄一次，跟示範比比看。</li>
+</ul>
+
+</section>
+<section class="panel">
+<h3>比賽朗讀的共同技巧</h3>
+<ul>
+<li>速度：比平常說話慢一點，句號停一拍，逗號停半拍。</li>
+<li>音量：大聲、有自信，最後一排的人也要聽得到。字尾的子音（-s、-t、-d、-ed）要唸出來。</li>
+<li>語調：問句尾音上揚；驚嘆號要有情緒；角色說話時換成那個角色的聲音。</li>
+<li>重音：名詞、動詞、形容詞唸重一點，the、a、of 這類小字輕輕帶過。</li>
+<li>表情與眼神：唸到有感情的地方，表情跟著變；每唸完一段，抬頭看一下聽眾。</li>
+</ul>
+</section>
+<section class="panel" id="myrec">
+<h3>聽我的錄音</h3>
+<p>練熟一幕後，按「開始錄音」把整幕唸一遍，唸完按「停止錄音」，就能跟示範音檔對照聽。錄音只存在這台裝置上，不會上傳，關掉頁面就不見了。</p>
+<p>想傳給爸爸媽媽或老師：按錄音下面的「下載錄音」存起來（手機上也可以按「分享」直接傳到 LINE）。</p>
+<div class="cal">
+<button class="filebtn" id="recbtn" hidden>● 開始錄音</button>
+<label class="filebtn" id="recnowl">用手機錄一段<input type="file" accept="audio/*" capture id="recnow" hidden></label>
+<label class="filebtn">選擇錄音檔<input type="file" accept="audio/*,video/*" id="recpick" hidden></label>
+</div>
+<div class="calnow" id="rectime" aria-live="polite"></div>
+<div id="reclist"></div>
+</section>
+<details class="panel" id="calp">
+<summary>家長用：校正句子時間</summary>
+<p>句子的起訖時間是依音檔中的停頓自動對齊的，若某句聽起來被切掉或多了一點，可以在這裡重新校正（只存在這台裝置的瀏覽器）。</p>
+<p>做法：按「開始校正」後音檔會從頭播放，每聽到<b>新的一句開始</b>就按大按鈕（第一下是標題）。</p>
+<div class="cal"><button id="calgo">開始校正</button><button class="big" id="caltap" disabled>這句開始了！</button><button id="calreset">還原自動時間</button></div>
+<div class="calnow" id="calnow"></div>
+</details>
+<footer>示範音檔由家長提供。單字發音使用裝置內建的英語語音。「我來唸」使用瀏覽器內建的語音辨識（Chrome 會把唸的聲音送到 Google 辨識）；「聽我的錄音」的錄音只存在這台裝置。</footer>
+</div>
+<audio id="au" preload="auto"></audio>
+<script>
+const DATA=[{"id":"froggy","title":{"en":"Froggy Gets Dressed","zh":"青蛙小弟穿衣服","t":[0.99,2.77]},"audio":"audio/froggy.mp3","acts":[{"name":"第一幕（起）：下雪了，Froggy 想出去玩","units":[{"en":"On a cold winter morning, Froggy woke up and looked out the window.","zh":"一個寒冷的冬天早晨，Froggy 醒來往窗外看。","p":1,"t":[3.31,8.81]},{"en":"\"Snow! Snow!\" he sang.","zh":"「下雪了！下雪了！」他唱著。","p":1,"t":[9.15,12.14]},{"en":"\"I want to play in the snow.\"","zh":"「我要去雪地裡玩。」","p":1,"t":[12.39,15.1]},{"en":"\"Go back to sleep, Froggy!\" said his mother.","zh":"「回去睡覺，Froggy！」媽媽說。","p":2,"t":[15.62,19.61]},{"en":"\"Don't you know frogs are supposed to sleep all winter?","zh":"「你不知道青蛙整個冬天都應該睡覺嗎？","p":2,"t":[20.11,24.24]},{"en":"Wake up when the snow melts.\"","zh":"等雪融化了再起床。」","p":2,"t":[24.5,27.0]},{"en":"\"No! No!\" cried froggy.","zh":"「不要！不要！」Froggy 大叫。","p":3,"t":[27.4,30.5]},{"en":"\"I'm awake. Awake! I want to go out and play in the snow.\"","zh":"「我醒了。我醒了！我要出去雪地裡玩。」","p":3,"t":[30.76,36.42]},{"en":"So Froggy put on his socks. ZOOP!","zh":"於是 Froggy 穿上襪子。咻！","p":4,"t":[36.85,40.11]},{"en":"Pulled on his boots. ZUP!","zh":"套上靴子。噗！","p":4,"t":[40.52,42.95]},{"en":"Put on his hat! ZAT!","zh":"戴上帽子！啪！","p":4,"t":[43.41,45.84]},{"en":"Tied on his scarf. ZWIT!","zh":"圍上圍巾。咻咿！","p":4,"t":[46.28,48.63]},{"en":"Tugged on his mittens. ZUM!","zh":"戴上手套。咚！","p":4,"t":[49.28,51.62]},{"en":"And flopped outside into the snow. FLOP! FLOP! FLOP!","zh":"然後啪噠啪噠跳到外面的雪地。啪噠！啪噠！啪噠！","p":4,"t":[52.03,57.61]},{"en":"\"FRRROOGGY!\" called his mother.","zh":"「Froggy——！」媽媽叫他。","p":5,"t":[57.85,61.98]},{"en":"\"Wha-a-a-a-t?\" yelled Froggy.","zh":"「什——麼——？」Froggy 大聲回答。","p":6,"t":[62.49,66.01]},{"en":"\"Did you forget to put something on?\"","zh":"「你是不是忘了穿什麼？」","p":7,"t":[66.48,69.52]}]},{"name":"第二幕（承）：忘了褲子、忘了上衣","units":[{"en":"Froggy looked down.","zh":"Froggy 低頭一看。","p":8,"t":[70.0,72.7]},{"en":"\"Oops!\" cried Froggy. \"I forgot to put on my pants!\"","zh":"「哎呀！」Froggy 叫道。「我忘了穿褲子！」","p":8,"t":[72.89,77.18]},{"en":"He flopped back inside--FLOP. FLOP. FLOP.","zh":"他啪噠啪噠跳回屋裡——啪噠、啪噠、啪噠。","p":8,"t":[77.63,81.68]},{"en":"Tugged off his mittens. Untied his scarf. Took off his hat.","zh":"脫下手套，解開圍巾，拿下帽子。","p":8,"t":[82.16,87.75]},{"en":"Pulled off his boots and slipped his pants on--ZIP!","zh":"脫掉靴子，穿上褲子——嘶！","p":8,"t":[88.03,93.43]},{"en":"Then he pulled on his boots. ZUP!","zh":"然後套上靴子。噗！","p":8,"t":[94.0,97.5]},{"en":"Put on his hat! ZAT!","zh":"戴上帽子！啪！","p":8,"t":[98.0,99.94]},{"en":"Tied on his scarf. ZWIT!","zh":"圍上圍巾。咻咿！","p":8,"t":[100.38,102.46]},{"en":"Tugged on his mittens. ZUM!","zh":"戴上手套。咚！","p":8,"t":[102.92,105.2]},{"en":"And flopped back outside into the snow. FLOP! FLOP! FLOP!","zh":"又啪噠啪噠跳回外面的雪地。啪噠！啪噠！啪噠！","p":8,"t":[105.45,111.42]},{"en":"\"FRRROOGGY!\" called his mother.","zh":"「Froggy——！」媽媽叫他。","p":9,"t":[111.59,115.5]},{"en":"\"Wha-a-a-a-t?\" yelled Froggy.","zh":"「什——麼——？」Froggy 大聲回答。","p":10,"t":[115.9,119.11]},{"en":"\"Did you forget to put something on?\"","zh":"「你是不是忘了穿什麼？」","p":11,"t":[119.46,122.43]},{"en":"Froggy looked down.","zh":"Froggy 低頭一看。","p":12,"t":[122.84,124.55]},{"en":"\"Oops!\" cried Froggy. \"I forgot to put on my shirt!\"","zh":"「哎呀！」Froggy 叫道。「我忘了穿上衣！」","p":12,"t":[124.74,129.61]},{"en":"\"And your coat!\" added his mother.","zh":"「還有外套！」媽媽補充。","p":13,"t":[130.03,133.65]},{"en":"So Froggy flopped back inside--FLOP. FLOP. FLOP.","zh":"於是 Froggy 又啪噠啪噠跳回屋裡——啪噠、啪噠、啪噠。","p":13,"t":[133.95,138.63]},{"en":"Tugged off his mittens. Untied his scarf.","zh":"脫下手套，解開圍巾。","p":14,"t":[139.05,142.26]},{"en":"Took off his hat and buttoned up his shirt!","zh":"拿下帽子，扣好上衣！","p":14,"t":[142.41,146.07]},{"en":"Then he snapped on his coat! Put on his hat!","zh":"接著扣上外套！戴上帽子！","p":14,"t":[146.6,151.97]},{"en":"Tied on his scarf! Tugged on his mittens!","zh":"圍上圍巾！戴上手套！","p":14,"t":[152.14,157.15]},{"en":"And flopped back outside into the snow. FLOP! FLOP! FLOP!","zh":"又啪噠啪噠跳回外面的雪地。啪噠！啪噠！啪噠！","p":14,"t":[157.4,163.75]}]},{"name":"第三幕（合）：最後忘了內褲！","units":[{"en":"\"FRRROOGGY!\" called his mother.","zh":"「Froggy——！」媽媽叫他。","p":15,"t":[164.2,167.16]},{"en":"\"Wha-a-a-a-t?\" yelled froggy.","zh":"「什——麼——？」Froggy 大聲回答。","p":16,"t":[167.79,170.83]},{"en":"\"Did you forget to put something on?\"","zh":"「你是不是忘了穿什麼？」","p":17,"t":[171.32,174.61]},{"en":"Froggy looked down. \"Hmmm…\"","zh":"Froggy 低頭一看。「嗯……」","p":18,"t":[174.92,177.51]},{"en":"He had on his mittens, scarf, coat, shirt, pants, boots, and socks.","zh":"他戴了手套、圍巾，穿了外套、上衣、褲子、靴子和襪子。","p":19,"t":[177.62,184.69]},{"en":"He reached up. Yep! He had on his hat.","zh":"他摸摸頭上。對！帽子也戴了。","p":20,"t":[185.03,189.24]},{"en":"What could he be missing?","zh":"到底還少了什麼呢？","p":20,"t":[189.54,192.13]},{"en":"\"Your underwear!\" his mother laughed.","zh":"「你的內褲啦！」媽媽笑著說。","p":21,"t":[192.68,196.52]},{"en":"\"Oops!\" cried Froggy, looking more red in the face than green.","zh":"「哎呀！」Froggy 叫道，臉紅得比身上的綠色還明顯。","p":22,"t":[197.12,202.9]},{"en":"He flopped back inside--FLOP. FLOP. FLOP.","zh":"他啪噠啪噠跳回屋裡——啪噠、啪噠、啪噠。","p":22,"t":[203.39,207.53]},{"en":"He took off his clothes and then he said, \"I'm too tired.\"","zh":"他脫掉衣服，然後說：「我好累喔。」","p":22,"t":[207.92,215.01]},{"en":"He went back to sleep. Good night. ZZZ…","zh":"他回去睡覺了。晚安。呼呼呼……","p":23,"t":[215.35,220.24]}]}]},{"id":"goldilocks","title":{"en":"Goldilocks and the Three Bears","zh":"金髮女孩與三隻熊","t":[0.96,3.52]},"audio":"audio/goldilocks.mp3","acts":[{"name":"第一幕（起）：走進森林小屋，吃光麥片粥","units":[{"en":"Once upon a time, a girl named Goldilocks lived in a house at the edge of the woods.","zh":"從前從前，有個叫 Goldilocks 的女孩住在森林邊的一間房子裡。","p":1,"t":[4.15,10.37]},{"en":"One morning, Goldilocks was out for a walk when she saw a cottage.","zh":"一天早上，Goldilocks 出去散步時看到一間小屋。","p":1,"t":[10.8,15.87]},{"en":"\"I wonder who lives there?\" she thought.","zh":"「不知道是誰住在那裡？」她心想。","p":1,"t":[16.25,19.24]},{"en":"She went up and knocked on the door.","zh":"她走上前去敲門。","p":1,"t":[19.58,21.92]},{"en":"No one answered so she went inside.","zh":"沒有人回應，所以她就走了進去。","p":1,"t":[22.34,25.35]},{"en":"As soon as she entered the house, Goldilocks smelled something nice.","zh":"一走進屋子，Goldilocks 就聞到好香的味道。","p":2,"t":[25.81,30.67]},{"en":"On the table were three bowls of porridge.","zh":"桌上有三碗麥片粥。","p":2,"t":[31.1,34.14]},{"en":"All of a sudden, she realized how hungry she was.","zh":"突然間，她發覺自己好餓。","p":2,"t":[34.46,38.52]},{"en":"What Goldilocks did not know, however, was that the three bears lived in that house.","zh":"可是 Goldilocks 不知道的是，這間房子住著三隻熊。","p":2,"t":[38.53,45.27]},{"en":"Gazing at the porridge, Goldilocks thought, \"I'm sure whoever lives here won't mind if I take just one sip.\"","zh":"看著麥片粥，Goldilocks 想：「我相信住在這裡的人，不會介意我只喝一小口。」","p":2,"t":[45.6,54.5]},{"en":"So she took a sip from Papa Bear's big bowl, \"It is too hot,\" she said.","zh":"於是她喝了一口熊爸爸的大碗，「太燙了。」她說。","p":3,"t":[55.05,61.47]},{"en":"She moved to Mama Bear's medium bowl and took a sip.","zh":"她換到熊媽媽的中碗，喝了一口。","p":4,"t":[61.73,66.6]},{"en":"\"Ah!\" she said, \"It is too cold.\"","zh":"「啊！」她說，「太冷了。」","p":4,"t":[66.73,69.57]},{"en":"Then, she moved to Baby Bear's bowl and took a sip.","zh":"接著，她換到熊寶寶的碗，喝了一口。","p":4,"t":[69.92,73.8]},{"en":"\"It is just right!\"","zh":"「剛剛好！」","p":4,"t":[74.48,76.33]},{"en":"Before she knew it, the porridge was all gone!","zh":"不知不覺，麥片粥就被吃光了！","p":4,"t":[76.66,80.99]}]},{"name":"第二幕（承）：試睡三張床，三隻熊回家了","units":[{"en":"Goldilocks rubbed her tummy and said, \"There must be somewhere I could lie down for a short nap.\"","zh":"Goldilocks 摸摸肚子說：「一定有地方可以讓我躺下來睡個午覺。」","p":5,"t":[81.19,87.98]},{"en":"She went upstairs to the bedroom and saw three beds.","zh":"她走上樓到臥室，看見三張床。","p":5,"t":[88.45,92.08]},{"en":"She laid down on the big bed but it was too hard.","zh":"她躺上大床，可是太硬了。","p":5,"t":[92.47,96.52]},{"en":"She laid down on the medium-sized bed but it was too soft.","zh":"她躺上中床，可是太軟了。","p":5,"t":[96.87,102.47]},{"en":"The girl laid down on the little bed, and it was just right!","zh":"女孩躺上小床，剛剛好！","p":5,"t":[102.71,107.46]},{"en":"And she fell asleep fast.","zh":"她很快就睡著了。","p":5,"t":[107.92,110.45]},{"en":"Just then, the three bears came home from their walk.","zh":"就在這時，三隻熊散步回家了。","p":6,"t":[110.98,115.03]},{"en":"\"Someone has been eating my porridge,\" said Papa Bear, seeing his spoon in his bowl.","zh":"「有人吃過我的麥片粥。」熊爸爸看到湯匙在碗裡，這樣說。","p":7,"t":[115.63,123.5]},{"en":"\"Someone has been eating my porridge, too,\" said Mama Bear.","zh":"「也有人吃過我的麥片粥。」熊媽媽說。","p":7,"t":[124.08,129.85]},{"en":"\"Someone ate all my porridge,\" cried Baby Bear.","zh":"「有人把我的麥片粥全吃光了！」熊寶寶哭著說。","p":7,"t":[130.28,135.71]},{"en":"The three bears were very surprised.","zh":"三隻熊非常驚訝。","p":8,"t":[136.37,139.17]},{"en":"Slowly, they stepped into their bedroom.","zh":"牠們慢慢走進臥室。","p":8,"t":[139.39,142.47]},{"en":"\"Someone has been sleeping on my bed,\" said Papa Bear, who could see that his blankets were moved.","zh":"「有人睡過我的床。」熊爸爸看到毯子被動過，這樣說。","p":8,"t":[142.94,150.35]},{"en":"\"Someone has been sleeping on my bed, too,\" said Mama Bear.","zh":"「也有人睡過我的床。」熊媽媽說。","p":8,"t":[150.78,155.99]},{"en":"\"Someone has been sleeping on my bed,\" said Baby Bear.","zh":"「有人睡過我的床。」熊寶寶說。","p":8,"t":[156.43,161.08]},{"en":"\"And look! She is still there!\"","zh":"「你們看！她還在這裡！」","p":8,"t":[161.23,164.92]}]},{"name":"第三幕（合）：說對不起，成為好朋友","units":[{"en":"\"Oh my,\" said Goldilocks, jumping out of bed.","zh":"「天啊！」Goldilocks 說著從床上跳起來。","p":9,"t":[165.53,169.77]},{"en":"The three bears were looking at her, and they did not look happy.","zh":"三隻熊盯著她，看起來不太高興。","p":9,"t":[170.18,174.61]},{"en":"As quickly as she could, she ran downstairs and out the front door.","zh":"她用最快的速度跑下樓，衝出大門。","p":9,"t":[174.95,179.65]},{"en":"Baby Bear chased after her.","zh":"熊寶寶追了出去。","p":10,"t":[180.13,182.2]},{"en":"\"Wait! Why did you eat my porridge and sleep in my bed?\"","zh":"「等一下！妳為什麼吃我的麥片粥、睡我的床？」","p":10,"t":[182.62,187.07]},{"en":"\"Sorry,\" said Goldilocks. \"I should have waited outside the house.\"","zh":"「對不起。」Goldilocks 說。「我應該在屋外等的。」","p":11,"t":[187.49,193.0]},{"en":"\"We might have invited you in if we knew you were hungry,\" said Mama Bear.","zh":"「如果我們知道妳肚子餓，說不定就會請妳進來了。」熊媽媽說。","p":12,"t":[193.66,199.31]},{"en":"\"Let's start over.\" Papa Bear said with a nod.","zh":"「我們重新開始吧。」熊爸爸點點頭說。","p":13,"t":[199.64,203.73]},{"en":"\"Come in,\" said Baby Bear, jumping up and down.","zh":"「請進！」熊寶寶開心地跳上跳下說。","p":14,"t":[204.18,207.94]},{"en":"With smiles, they skipped together inside the Bear's house.","zh":"大家帶著笑容，一起蹦蹦跳跳地走進熊的家。","p":15,"t":[208.41,212.97]}]}]},{"id":"jack","title":{"en":"Jack and the beanstalk","zh":"傑克與魔豆","t":[0.99,2.83]},"audio":"audio/jack.mp3","acts":[{"name":"第一幕（起）：用乳牛換了五顆魔豆","units":[{"en":"Once upon a time there lived a very poor woman and her son, Jack.","zh":"從前從前，住著一位很窮的婦人和她的兒子 Jack。","p":1,"t":[3.22,8.68]},{"en":"All they had was a cow.","zh":"他們唯一擁有的就是一頭乳牛。","p":1,"t":[9.09,10.97]},{"en":"One morning, Jack's mother told Jack to take the cow to the market and sell it.","zh":"一天早上，Jack 的媽媽叫 Jack 把乳牛牽到市場去賣。","p":1,"t":[11.35,16.51]},{"en":"On the way, Jack met a man.","zh":"在路上，Jack 遇到一個男人。","p":1,"t":[16.92,19.23]},{"en":"The man wanted to buy Jack's cow.","zh":"那個男人想買 Jack 的乳牛。","p":1,"t":[19.51,21.97]},{"en":"Jack asked, \"What will you give me for the cow?\"","zh":"Jack 問：「你要用什麼來換這頭牛？」","p":2,"t":[22.4,25.45]},{"en":"The man answered, \"I will give you these 5 magic beans!\"","zh":"男人回答：「我給你這五顆魔豆！」","p":3,"t":[25.89,30.35]},{"en":"So, Jack gave away the cow and took the magic beans back home.","zh":"於是 Jack 把牛給了他，帶著魔豆回家。","p":4,"t":[30.78,35.25]},{"en":"When Jack got home his mother cried, \"What have you done? They're not magic beans!\"","zh":"Jack 回到家，媽媽大叫：「你做了什麼？那才不是魔豆！」","p":4,"t":[35.59,43.02]},{"en":"She took the beans and threw them out the window.","zh":"她拿起豆子，把它們丟出窗外。","p":4,"t":[43.54,47.11]},{"en":"The next morning, Jack looked out the window and saw a large green beanstalk that reached up into the clouds.","zh":"第二天早上，Jack 往窗外一看，看到一根又大又綠、長到雲裡的豆莖。","p":5,"t":[47.62,56.74]},{"en":"He started to climb the beanstalk.","zh":"他開始爬上豆莖。","p":5,"t":[57.12,59.58]}]},{"name":"第二幕（承）：雲上的城堡和巨人","units":[{"en":"He climbed up and up into the sky and through the clouds.","zh":"他一直往上爬，爬進天空，穿過雲層。","p":6,"t":[60.17,65.05]},{"en":"He saw a beautiful huge castle.","zh":"他看見一座又美又大的城堡。","p":6,"t":[65.41,68.56]},{"en":"As he walked toward the castle he met a beautiful fairy.","zh":"他走向城堡時，遇見一位美麗的仙子。","p":6,"t":[68.86,72.82]},{"en":"The fairy told Jack a story.","zh":"仙子告訴 Jack 一個故事。","p":6,"t":[73.2,75.33]},{"en":"A giant had stolen a bag of gold coins from Jack's mother a long time ago.","zh":"很久以前，有個巨人從 Jack 的媽媽那裡偷走了一袋金幣。","p":6,"t":[75.7,81.91]},{"en":"She told Jack to take back the gold coins and then disappeared.","zh":"她叫 Jack 把金幣拿回來，然後就消失了。","p":6,"t":[82.37,87.27]},{"en":"As Jack reached the big doors of the castle he met the giant's wife.","zh":"Jack 走到城堡的大門時，遇見了巨人的太太。","p":7,"t":[87.72,92.51]},{"en":"He asked her for some dinner.","zh":"他向她要了一些晚餐。","p":7,"t":[92.82,94.59]},{"en":"Jack was so tired after climbing up the tall beanstalk.","zh":"爬完高高的豆莖，Jack 好累。","p":7,"t":[95.04,100.19]},{"en":"\"You must eat fast,\" she said.","zh":"「你得吃快一點。」她說。","p":7,"t":[100.65,103.98]},{"en":"\"If the giant sees you, he will eat you!\"","zh":"「要是巨人看見你，他會把你吃掉！」","p":7,"t":[104.13,108.06]},{"en":"Jack started to eat dinner.","zh":"Jack 開始吃晚餐。","p":8,"t":[108.62,110.76]},{"en":"He heard a loud thump, thump, thump of heavy footsteps.","zh":"他聽到很響的「咚、咚、咚」沉重腳步聲。","p":8,"t":[111.06,116.4]},{"en":"Just as the giant walked in the door, the wife hid Jack in the oven.","zh":"就在巨人走進門的那一刻，太太把 Jack 藏進烤爐裡。","p":8,"t":[116.91,122.65]},{"en":"The giant sniffed the air and roared, \"Fee-fi-fo-fum! I smell a human!\"","zh":"巨人嗅一嗅空氣，大吼：「Fee-fi-fo-fum！我聞到人類的味道！」","p":9,"t":[123.06,132.09]},{"en":"\"It's just your dinner,\" said his wife.","zh":"「那只是你的晚餐啦。」他的太太說。","p":9,"t":[132.46,135.98]},{"en":"The giant ate his dinner in one huge swallow.","zh":"巨人一大口就把晚餐吞下去。","p":9,"t":[136.54,142.8]},{"en":"Then he roared, \"Fetch my gold coins!\"","zh":"然後他大吼：「把我的金幣拿來！」","p":9,"t":[143.12,146.5]}]},{"name":"第三幕（合）：拿回金幣，砍斷豆莖","units":[{"en":"The wife brought his bag of gold coins.","zh":"太太拿來了他那袋金幣。","p":10,"t":[146.89,150.18]},{"en":"He laughed out loud thinking about how he had stolen the coins long ago.","zh":"他想起很久以前怎麼偷到這些金幣，哈哈大笑。","p":10,"t":[150.52,156.03]},{"en":"The giant fell asleep counting the coins.","zh":"巨人數著金幣就睡著了。","p":10,"t":[156.5,159.44]},{"en":"As the giant slept, Jack grabbed the bag of coins and ran out of the castle, toward the beanstalk.","zh":"趁巨人睡著，Jack 抓起那袋金幣跑出城堡，奔向豆莖。","p":11,"t":[159.92,167.63]},{"en":"As he ran, the bag of coins made loud clink, clink, clink sounds.","zh":"他一邊跑，金幣袋發出很響的「叮、叮、叮」聲。","p":11,"t":[167.93,174.49]},{"en":"The giant woke up and chased after Jack.","zh":"巨人醒來，追著 Jack 跑。","p":11,"t":[174.88,178.53]},{"en":"Jack could hear the thump, thump, thump from the giant's feet.","zh":"Jack 聽得到巨人腳步「咚、咚、咚」的聲音。","p":11,"t":[178.77,184.45]},{"en":"Jack climbed down the beanstalk as fast as he could.","zh":"Jack 用最快的速度爬下豆莖。","p":12,"t":[185.04,189.3]},{"en":"When he almost reached the ground, he called for his mother to bring an ax.","zh":"快到地面時，他大喊要媽媽拿斧頭來。","p":12,"t":[189.75,195.13]},{"en":"He took the ax and with one chop, he cut the beanstalk in two.","zh":"他拿起斧頭，一砍就把豆莖砍成兩半。","p":12,"t":[195.47,201.0]},{"en":"The giant crashed into the ground and died.","zh":"巨人重重摔到地上死了。","p":12,"t":[201.47,205.54]},{"en":"Jack and his mother used the gold to live happily ever after.","zh":"Jack 和媽媽用這些金子，從此過著幸福快樂的日子。","p":13,"t":[206.01,211.21]}]}]}];
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const au=$('au');
+let S=DATA[0],act=0,rate=1,shadow=false,queue=[],qi=0,cur=-1,segEnd=0,raf=0,gapT=0,dict=null,recIdx=-1;
+const TIPS={
+froggy:[["狀聲字（ZOOP! ZUP! ZAT! ZWIT! ZUM!）要短、清楚、有力，像真的在穿衣服，唸完停半拍再接下一句。","\"Snow! Snow!\" 是開心地「唱」出來，聲音可以上揚、帶笑。","媽媽的話（Go back to sleep...）用比較穩、像大人的聲音；Froggy 的 \"No! No!\" 要急、要大聲。","FLOP! FLOP! FLOP! 三下要一樣的節奏，像青蛙一步一步跳。"],
+["\"FRRROOGGY!\" 要拉長，像媽媽從遠處喊他；\"Wha-a-a-a-t?\" 也拉長，尾音上揚。","\"Oops!\" 要表現出「糟糕！」的驚訝，眉毛可以跟著動。","重複的句子（Tugged off... Untied... Took off...）越唸越快一點，表現 Froggy 手忙腳亂。","問句 \"Did you forget to put something on?\" 結尾語調往上。"],
+["\"Hmmm…\" 要停一下，表現在想事情。","列出衣服（mittens, scarf, coat...）每個字之間有小停頓，像在一件一件檢查。","\"Your underwear!\" 是媽媽笑著說的，可以帶笑聲；Froggy 的 \"Oops!\" 要害羞。","最後 \"I'm too tired.\"、\"Good night. ZZZ…\" 放慢、放輕，像要睡著，讓故事安靜地結束。"]],
+goldilocks:[["開頭 \"Once upon a time\" 慢慢唸，像在說故事給大家聽。","\"I wonder who lives there?\" 是心裡的好奇，聲音輕一點、尾音上揚。","\"too hot\"、\"too cold\"、\"just right\" 是故事的重點，三個要唸出不同感覺：燙到、冷到、很滿意。","\"all gone!\" 要有驚訝感：哇，全吃光了！"],
+["\"too hard\"、\"too soft\"、\"just right\" 再出現一次，跟前面喝粥一樣做出對比。","三隻熊用三種聲音：熊爸爸低沉、熊媽媽中間、熊寶寶高而委屈。","\"Someone ate all my porridge,\" cried Baby Bear 要帶哭腔。","\"And look! She is still there!\" 要驚訝、指著看的感覺，可以加快。"],
+["\"Oh my,\" 是被嚇到，聲音突然拉高。","跑下樓那句（As quickly as she could...）唸快一點，表現緊張。","\"Sorry,\" 要真心、放慢、聲音軟一點。","結尾 \"Let's start over.\"、\"Come in,\" 要溫暖開心，最後一句帶著微笑唸完。"]],
+jack:[["開頭 \"Once upon a time\" 放慢，把 Jack 和 cow 唸清楚。","Jack 的問題 \"What will you give me for the cow?\" 尾音上揚；男人的回答要神秘、有點得意。","媽媽的 \"What have you done?\" 要生氣、大聲。","\"a large green beanstalk that reached up into the clouds\" 可以把 large、up、clouds 唸重一點，表現很高很大。"],
+["\"up and up\" 聲音可以一句比一句高，像越爬越高。","巨人太太說 \"If the giant sees you, he will eat you!\" 要壓低聲音、緊張。","thump, thump, thump 要重、慢、有節奏，像巨人的腳步。","\"Fee-fi-fo-fum! I smell a human!\" 是全篇最有戲的地方：聲音低沉、一個字一個字唸，越來越大聲。"],
+["巨人大笑那句可以帶一點壞壞的語氣。","逃跑那段（ran out... clink, clink, clink... chased after）唸快一點，製造緊張感。","\"with one chop\" 唸完停一下，再說 \"he cut the beanstalk in two.\"","最後 \"happily ever after\" 放慢、聲音放鬆，給故事一個溫暖的結尾。"]]};
+const PICS={
+froggy:`<rect width="400" height="260" fill="#cfe9f5"/><circle cx="330" cy="50" r="26" fill="#fff" opacity=".7"/><path d="M0 190 Q100 160 200 185 T400 175 V260 H0Z" fill="#fff"/><path d="M0 215 Q120 200 250 215 T400 210 V260 H0Z" fill="#eef6fa"/><g transform="translate(150 120)"><ellipse cx="50" cy="95" rx="62" ry="10" fill="#b9d3df"/><ellipse cx="50" cy="62" rx="52" ry="38" fill="#3f9b58"/><ellipse cx="50" cy="72" rx="34" ry="22" fill="#a9d98a"/><circle cx="26" cy="22" r="16" fill="#3f9b58"/><circle cx="74" cy="22" r="16" fill="#3f9b58"/><circle cx="26" cy="22" r="8" fill="#fff"/><circle cx="74" cy="22" r="8" fill="#fff"/><circle cx="28" cy="23" r="4" fill="#1f2522"/><circle cx="72" cy="23" r="4" fill="#1f2522"/><path d="M30 50 Q50 64 70 50" stroke="#1f2522" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="12" y="38" width="76" height="12" rx="6" fill="#d8453a"/><rect x="70" y="44" width="12" height="30" rx="5" fill="#d8453a"/><path d="M18 8 Q50 -30 82 8Z" fill="#2c6fb3"/><circle cx="50" cy="-16" r="8" fill="#fff"/></g><g fill="#fff">${[...Array(18)].map((_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*41)%170}" r="${2+i%3}"/>`).join('')}</g>`,
+goldilocks:`<rect width="400" height="260" fill="#f6dca2"/><rect y="170" width="400" height="90" fill="#9b5f2a"/><rect y="170" width="400" height="10" fill="#b8763a"/>${[[70,46,40],[200,36,32],[315,26,24]].map(([x,r,h])=>`<ellipse cx="${x}" cy="178" rx="${r+6}" ry="8" fill="#6e3f17" opacity=".5"/><path d="M${x-r} 140 Q${x-r} ${140+h} ${x} ${140+h} Q${x+r} ${140+h} ${x+r} 140Z" fill="#fff"/><ellipse cx="${x}" cy="140" rx="${r}" ry="9" fill="#e9c98f"/><path d="M${x+r*0.3} 138 L${x+r*0.9} 96" stroke="#8a8f93" stroke-width="5" stroke-linecap="round"/><path d="M${x-10} 120 q5 -14 0 -26 M${x+2} 118 q5 -14 0 -26" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`).join('')}`,
+jack:`<rect width="400" height="260" fill="#bfe3e8"/><g fill="#fff"><ellipse cx="290" cy="40" rx="80" ry="22"/><ellipse cx="250" cy="30" rx="40" ry="20"/><ellipse cx="90" cy="70" rx="50" ry="14"/></g><g fill="#7c6a9e"><rect x="300" y="-2" width="70" height="40"/><rect x="294" y="-10" width="16" height="22"/><rect x="358" y="-10" width="16" height="22"/></g><rect y="220" width="400" height="40" fill="#4e8a3a"/><path d="M190 260 C150 200 240 170 200 120 C160 70 250 50 225 0" stroke="#2f7d3a" stroke-width="16" fill="none" stroke-linecap="round"/>${[[180,215,-1],[215,170,1],[175,130,-1],[222,85,1],[205,40,-1]].map(([x,y,d])=>`<path d="M${x} ${y} q${d*40} -20 ${d*52} 8 q${-d*30} 18 ${-d*52} -8Z" fill="#58b04a"/>`).join('')}<g transform="translate(70 180)"><ellipse cx="0" cy="40" rx="22" ry="6" fill="#2f5a25"/><rect x="-12" y="0" width="24" height="34" rx="8" fill="#3b6fb6"/><circle cx="0" cy="-10" r="13" fill="#f1c9a0"/><path d="M-13 -14 Q0 -30 13 -14Z" fill="#7a4a22"/></g>`};
+function flat(){const a=[S.title];S.acts.forEach(x=>x.units.forEach(u=>a.push(u)));return a}
+let U=flat();
+function cal(){try{return JSON.parse(localStorage.getItem('cal-'+S.id)||'null')}catch(e){return null}}
+function times(i){const c=cal();if(c&&c.length===U.length){const a=c[i],b=i+1<c.length?c[i+1]-0.05:(au.duration||U[i].t[1]);return[Math.max(a-0.1,0),b]}return U[i].t}
+function words(t,i){return t.split(/(\s+)/).map(p=>/\S/.test(p)?`<span class="w" data-w="${esc(p)}">${esc(p)}</span>`:p).join('')}
+function fmt(s){s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function render(){
+document.body.dataset.s=S.id;U=flat();
+$('tabs').innerHTML=DATA.map(d=>`<button class="tab" role="tab" aria-selected="${d.id===S.id}" data-id="${d.id}">${esc(d.title.en)}</button>`).join('');
+$('st').textContent=S.title.en;$('sz').textContent=S.title.zh;
+$('pic').innerHTML=PICS[S.id];
+$('acts').innerHTML=S.acts.map((a,i)=>`<button class="act" role="tab" aria-selected="${i===act}" data-a="${i}">第${'一二三'[i]}幕</button>`).join('');
+let n=1,h='';
+S.acts.forEach((a,ai)=>{h+=`<h3 class="acth" id="act${ai}">${esc(a.name)}</h3><div class="tip"><b>朗讀小技巧</b><ul>${(TIPS[S.id][ai]||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;let p=null;
+a.units.forEach(u=>{if(u.p!==p){if(p!==null)h+='</div>';h+='<div class="para">';p=u.p}
+h+=`<div class="s" tabindex="0" data-i="${n}"><span class="n">${n}</span><div><div class="en">${words(u.en)}</div><div class="zh">${esc(u.zh)}</div><div class="tools"><button class="t" data-rep="${n}">再聽一次</button><span class="score" id="sc${n}"></span></div></div></div>`;n++});h+='</div>'});
+$('txt').innerHTML=h;addMics();
+au.src=S.audio;au.playbackRate=rate;
+}
+function addMics(){if(!dict)return;document.querySelectorAll('.s').forEach(e=>{const t=e.querySelector('.tools');if(!t.querySelector('.mic')){const b=document.createElement('button');b.className='t mic';b.dataset.mic=e.dataset.i;b.textContent='我來唸';t.insertBefore(b,t.querySelector('.score'))}})}
+function mark(i){cur=i;document.querySelectorAll('.s.cur').forEach(e=>e.classList.remove('cur'));
+const e=document.querySelector(`.s[data-i="${i}"]`);if(e){e.classList.add('cur');const r=e.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-20)e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+function stop(){au.pause();cancelAnimationFrame(raf);clearTimeout(gapT);queue=[];speechSynthesis&&speechSynthesis.cancel()}
+function playQ(list){stop();queue=list;qi=0;next()}
+function next(){if(qi>=queue.length){queue=[];return}
+const i=queue[qi],[a,b]=times(i);mark(i);segEnd=b;au.currentTime=a;au.playbackRate=rate;
+au.play().then(tick).catch(()=>{});}
+function tick(){cancelAnimationFrame(raf);const f=()=>{if(au.currentTime>=segEnd){au.pause();const [a,b]=times(queue[qi]);qi++;
+if(qi<queue.length){gapT=setTimeout(next,shadow?((b-a)/rate*1000*1.15+600):120)}else queue=[];return}
+raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+au.addEventListener('timeupdate',()=>{const d=au.duration||0;$('pg').style.width=(d?au.currentTime/d*100:0)+'%';$('now').textContent=fmt(au.currentTime)+' / '+fmt(d)});
+function actList(ai){let s=1;for(let k=0;k<ai;k++)s+=S.acts[k].units.length;const l=[];if(ai===0)l.push(0);for(let k=0;k<S.acts[ai].units.length;k++)l.push(s+k);return l}
+function sayWord(w){w=w.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,'');if(!w||!window.speechSynthesis)return;speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=0.8;const v=speechSynthesis.getVoices().find(v=>/^en[-_]US/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
+document.addEventListener('click',e=>{const t=e.target;
+const tab=t.closest('.tab');if(tab){stop();S=DATA.find(d=>d.id===tab.dataset.id);act=0;history.replaceState(null,'','#'+S.id);render();return}
+const ab=t.closest('.act');if(ab){act=+ab.dataset.a;document.querySelectorAll('.act').forEach((b,i)=>b.setAttribute('aria-selected',i===act));$('act'+act).scrollIntoView({block:'start'});return}
+if(t.dataset.rep){au.pause();playQ([+t.dataset.rep]);return}
+if(t.dataset.mic){listen(+t.dataset.mic);return}
+const w=t.closest('.w');if(w){au.pause();sayWord(w.dataset.w);return}
+const s=t.closest('.s');if(s&&!t.closest('button')){playQ([+s.dataset.i])}});
+document.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.s');if(s&&(e.key==='Enter'||e.key===' ')&&e.target===s){e.preventDefault();playQ([+s.dataset.i])}});
+$('stop').onclick=stop;
+$('spd').onclick=()=>{rate=rate===1?0.75:1;au.playbackRate=rate;au.preservesPitch=true;$('spd').textContent=rate===1?'慢速 0.75x':'正常 1.0x';$('spd').classList.toggle('on',rate!==1)};
+$('pact').onclick=()=>playQ(actList(act));
+$('pall').onclick=()=>playQ(U.map((_,i)=>i));
+$('shadow').onclick=()=>{shadow=!shadow;$('shadow').textContent='跟讀模式：'+(shadow?'開':'關');$('shadow').classList.toggle('on',shadow)};
+$('htip').onclick=()=>{const on=document.body.classList.toggle('notip');$('htip').textContent=on?'顯示技巧':'隱藏技巧';$('htip').classList.toggle('on',on)};
+$('hz').onclick=()=>{const on=document.body.classList.toggle('nozh');$('hz').textContent=on?'顯示中文':'隱藏中文';$('hz').classList.toggle('on',on)};
+// 我來唸（語音辨識）
+const norm=w=>w.toLowerCase().replace(/[^a-z0-9']/g,'').replace(/^'+|'+$/g,'');
+function grade(i,heard){const hs=heard.split(/\s+/).map(norm).filter(Boolean);const pool={};hs.forEach(h=>pool[h]=(pool[h]||0)+1);
+const ws=[...document.querySelectorAll(`.s[data-i="${i}"] .w`)];let ok=0,tot=0;
+ws.forEach(w=>{const k=norm(w.dataset.w);if(!k)return;tot++;const hit=pool[k]>0||(k.replace(/-/g,'')&&hs.some(h=>h.length>3&&k.startsWith(h.slice(0,4))&&/^[a-z]+$/.test(k)===false));if(pool[k]>0){pool[k]--;ok++;w.className='w ok'}else w.className='w miss'});
+const p=tot?Math.round(ok/tot*100):0;$('sc'+i).textContent=p>=90?`太棒了！${p}%`:p>=70?`很好！${p}%，紅字再練一下`:`${p}%，先聽一次再試試`}
+// 使用瀏覽器內建的 Web Speech API（Chrome / Edge / Android Chrome / iOS Safari）
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let sr=null;
+function listen(i){if(!dict)return;
+if(recIdx===i){try{sr&&sr.stop()}catch(e){}return}
+if(recIdx>0)return;
+recIdx=i;const btn=document.querySelector(`[data-mic="${i}"]`),sc=$('sc'+i);
+document.querySelectorAll(`.s[data-i="${i}"] .w`).forEach(w=>w.className='w');
+stop();
+let heard='',failed='';
+try{sr=new SR()}catch(e){recIdx=-1;sc.textContent='目前無法使用語音辨識';return}
+sr.lang='en-US';sr.interimResults=true;sr.continuous=true;sr.maxAlternatives=1;
+sr.onstart=()=>{btn.textContent='唸完按這裡';btn.classList.add('rec');sc.textContent='請大聲唸…'};
+sr.onresult=e=>{const fin=[];let tmp='';
+for(let k=0;k<e.results.length;k++){const r=e.results[k],t=r[0].transcript.trim();if(!t)continue;
+if(r.isFinal){const last=fin[fin.length-1];if(last&&t.toLowerCase().startsWith(last.toLowerCase()))fin[fin.length-1]=t;else fin.push(t)}else tmp+=' '+t}
+heard=(fin.join(' ')+tmp).trim();sc.textContent='聽到：'+heard};
+sr.onerror=e=>{failed=e.error||'error'};
+sr.onend=()=>{sr=null;recIdx=-1;btn.textContent='我來唸';btn.classList.remove('rec');
+if(failed==='not-allowed')sc.textContent='沒有麥克風權限：請按網址列左邊的圖示，允許使用麥克風';
+else if(failed==='service-not-allowed')sc.textContent='無法使用語音辨識：請允許麥克風（iPhone、iPad 要在設定裡開啟「聽寫」）';
+else if(failed==='network')sc.textContent='語音辨識需要網路，請確認有連上網路再試';
+else if(failed==='audio-capture')sc.textContent='找不到麥克風，請確認麥克風有接好';
+else if(heard)grade(i,heard);
+else sc.textContent='沒聽到聲音，再試一次'};
+try{sr.start()}catch(e){sr=null;recIdx=-1;sc.textContent='目前無法使用麥克風，請再按一次'}}
+
+// 我的錄音（只在本機播放）
+let recN=0;
+function addRec(f,mine){if(!f)return;recN++;const u=URL.createObjectURL(f);const d=document.createElement('div');d.className='recrow';
+const nm=document.createElement('div');nm.className='nm';nm.textContent=`錄音 ${recN}：${S.title.en}　第${'一二三'[act]}幕${mine?'':'（'+(f.name||'')+'）'}`;
+const a=document.createElement('audio');a.controls=true;
+// Chrome 錄的 webm 一開始長度是 Infinity，先跳到結尾讓它算出長度
+a.addEventListener('loadedmetadata',()=>{if(a.duration===Infinity){a.currentTime=1e101;a.addEventListener('timeupdate',function f(){a.removeEventListener('timeupdate',f);a.currentTime=0})}});
+a.src=u;
+const row=document.createElement('div');row.className='cal';
+const b1=document.createElement('button');b1.textContent='先聽示範（本幕）';b1.onclick=()=>{a.pause();playQ(actList(act))};
+const b2=document.createElement('button');b2.textContent='再聽我的';b2.onclick=()=>{stop();a.currentTime=0;a.play().catch(()=>{})};
+row.append(b1,b2);
+if(mine){const dl=document.createElement('a');dl.href=u;dl.download=f.name;dl.textContent='下載錄音';row.append(dl);
+try{if(navigator.canShare&&navigator.canShare({files:[f]})){const b3=document.createElement('button');b3.textContent='分享';b3.onclick=()=>navigator.share({files:[f],title:'我的英文朗讀錄音'}).catch(()=>{});row.append(b3)}}catch(e){}}
+d.append(nm,a,row);$('reclist').prepend(d)}
+// 直接在頁面上錄音（MediaRecorder）
+let mr=null,recTimer=0;
+const canRec=!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+if(canRec){$('recbtn').hidden=false;$('recnowl').hidden=true}
+function recType(){const c=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'];return c.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||''}
+$('recbtn').onclick=async()=>{
+if(mr){if(mr.state==='recording')mr.stop();return}
+stop();let stream;
+try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+catch(e){$('rectime').textContent=e&&e.name==='NotAllowedError'?'沒有麥克風權限：請按網址列左邊的圖示，允許使用麥克風':'找不到麥克風，請確認麥克風有接好';return}
+const type=recType(),chunks=[],t0=Date.now(),sid=S.id,aidx=act;
+try{mr=type?new MediaRecorder(stream,{mimeType:type}):new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());$('rectime').textContent='這個瀏覽器不能直接錄音，請用「選擇錄音檔」';return}
+mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());clearInterval(recTimer);
+const mt=((mr&&mr.mimeType)||type||'audio/webm').split(';')[0],ext=mt.includes('mp4')?'m4a':mt.includes('ogg')?'ogg':'webm';
+const d=new Date(),p=n=>String(n).padStart(2,'0');
+const f=new File(chunks,`${sid}-act${aidx+1}-${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.${ext}`,{type:mt});
+mr=null;$('recbtn').textContent='● 開始錄音';$('recbtn').classList.remove('rec');
+$('rectime').textContent=chunks.length?'錄好了！可以跟示範比比看。':'沒有錄到聲音，再試一次';
+if(chunks.length)addRec(f,true)};
+mr.start(1000);
+$('recbtn').textContent='■ 停止錄音';$('recbtn').classList.add('rec');
+const tick2=()=>{$('rectime').textContent=`錄音中 ${fmt((Date.now()-t0)/1000)}（${S.title.en} 第${'一二三'[aidx]}幕）`};tick2();recTimer=setInterval(tick2,500)};
+$('recnow').onchange=e=>{addRec(e.target.files[0]);e.target.value=''};
+$('recpick').onchange=e=>{addRec(e.target.files[0]);e.target.value=''};
+// 時間校正
+let calOn=false,calT=[];
+$('calgo').onclick=()=>{stop();calOn=true;calT=[];au.currentTime=0;au.playbackRate=1;au.play().catch(()=>{});$('caltap').disabled=false;$('calnow').textContent='等待第 1 句（標題）開始…'};
+$('caltap').onclick=()=>{if(!calOn)return;calT.push(+au.currentTime.toFixed(2));const k=calT.length;mark(k-1);
+if(k>=U.length){calOn=false;$('caltap').disabled=true;try{localStorage.setItem('cal-'+S.id,JSON.stringify(calT))}catch(e){}$('calnow').textContent='校正完成，已儲存。';setTimeout(()=>au.pause(),8000)}
+else $('calnow').textContent=`已標記 ${k} / ${U.length} 句。下一句：${U[k].en}`};
+$('calreset').onclick=()=>{try{localStorage.removeItem('cal-'+S.id)}catch(e){};$('calnow').textContent='已還原成自動對齊的時間。'};
+const h=location.hash.slice(1);S=DATA.find(d=>d.id===h)||DATA[0];
+render();
+addEventListener('hashchange',()=>{const d=DATA.find(d=>d.id===location.hash.slice(1));if(d&&d!==S){stop();S=d;act=0;render()}});
+const micState=t=>{$('micnote').textContent=t};
+if(SR){dict={};addMics();micState('「我來唸」可以使用：在每一句下面按「我來唸」，唸完再按一次。第一次會問麥克風權限，請按允許。')}
+else micState('這個瀏覽器不支援「我來唸」，請用電腦或 Android 手機的 Chrome 開啟；iPhone、iPad 請用 Safari。其他功能都可以照常使用。');
+}
+</script>
+</body>
+</html>
